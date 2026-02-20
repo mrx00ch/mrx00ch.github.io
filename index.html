@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poultry House Control Center</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Poultry House Control Center</h1>
+        <p class="subtitle">Monitor and control essential environmental systems.</p>
+      </div>
+      <div class="status-pill" id="systemStatus" aria-live="polite">System: Stable</div>
+    </header>
+
+    <main class="dashboard">
+      <section class="card">
+        <h2>Live Sensors</h2>
+        <div class="grid sensors" id="sensorGrid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Environmental Setpoints</h2>
+        <form id="setpointForm" class="form-grid">
+          <label>
+            Target Temperature (°C)
+            <input type="number" id="targetTemp" min="15" max="40" step="0.5" value="26" />
+          </label>
+          <label>
+            Target Humidity (%)
+            <input type="number" id="targetHumidity" min="20" max="90" step="1" value="60" />
+          </label>
+          <label>
+            Ventilation Level (1-5)
+            <input type="number" id="ventilationLevel" min="1" max="5" step="1" value="3" />
+          </label>
+          <label>
+            Light Program (hours/day)
+            <input type="number" id="lightHours" min="0" max="24" step="0.5" value="16" />
+          </label>
+          <button type="submit" class="btn btn-primary">Apply Setpoints</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Device Controls</h2>
+        <div class="control-list" id="deviceControls"></div>
+      </section>
+
+      <section class="card">
+        <h2>Alerts & Log</h2>
+        <div class="alert-box" id="alerts"></div>
+        <ul id="eventLog" class="log-list"></ul>
+      </section>
+    </main>
+
+    <template id="sensorTemplate">
+      <article class="sensor-item">
+        <h3></h3>
+        <p class="value"></p>
+        <p class="range"></p>
+      </article>
+    </template>
+
+    <template id="deviceTemplate">
+      <div class="device-item">
+        <span class="device-name"></span>
+        <button class="btn toggle-btn" type="button"></button>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
